@@ -83,3 +83,18 @@ python src/scale_audit.py --data data/prepared --out scale_audit.json
 
 
 The published checkpoint has its local file paths removed. All 499 detector state tensors were verified equal to the measured checkpoint. Both file fingerprints are in [checkpoint_provenance.json](experiment/checkpoint_provenance.json).
+
+## Supplementary experiments
+
+I added one whole-image resolution (960), two four-tile overlap settings (0% and 40%), and a separate validation-selected threshold per original view under a budget of one unmatched prediction per validation photograph. All supplementary comparisons use the same trained weights and original splits. The case sheet includes one example for each combination of a whole-1280 hit or miss and a tiled hit or miss.
+
+To generate the original validation and test candidate files used by the supplements in a fresh clone, run the first command below. The local submission archive already includes those candidate files. Keep the original weights in the default location.
+
+~~~powershell
+python experiment.py --data data/prepared --out experiment
+python supplement.py --data data/prepared
+python overlap_test.py --data data/prepared
+python paired_cases.py --data data/prepared
+~~~
+
+[960-pixel run](experiment/supplement/whole960.json) · [Review budget](experiment/supplement/review_budget.csv) · [Overlap comparison](experiment/supplement/overlap.csv) · [Four paired examples](experiment/supplement/paired_cases.jpg)

@@ -1,0 +1,34 @@
+[
+  {
+    "image": 611,
+    "annotation": 1916,
+    "area_percent": 0.0870023935500126,
+    "B": 0,
+    "C": 1,
+    "group_size": 26
+  },
+  {
+    "image": 629,
+    "annotation": 2019,
+    "area_percent": 0.23698806762695312,
+    "B": 1,
+    "C": 0,
+    "group_size": 18
+  },
+  {
+    "image": 330,
+    "annotation": 1071,
+    "area_percent": 0.2227786648602442,
+    "B": 1,
+    "C": 1,
+    "group_size": 202
+  },
+  {
+    "image": 326,
+    "annotation": 1016,
+    "area_percent": 0.03783961145787971,
+    "B": 0,
+    "C": 0,
+    "group_size": 272
+  }
+]

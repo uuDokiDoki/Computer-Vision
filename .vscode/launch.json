@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [{
+    "name": "Evaluate TACO",
+    "type": "debugpy",
+    "request": "launch",
+    "program": "${workspaceFolder}/experiment.py",
+    "cwd": "${workspaceFolder}",
+    "console": "integratedTerminal",
+    "args": ["--data", "${input:prepared}", "--out", "reproduced"]
+  }],
+  "inputs": [{"id": "prepared", "type": "promptString", "description": "Prepared TACO dataset directory", "default": "data/prepared"}]
+}

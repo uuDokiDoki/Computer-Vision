@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can image tiling help find small litter?</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#18312c;font:16px/1.5 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:30px 24px}h1{font:clamp(28px,4vw,46px)/1.05 Georgia,serif;margin:0 0 16px}.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:16px 0}label{display:flex;gap:7px;align-items:center}select{padding:8px;font:inherit;color:inherit;border:1px solid #9aaca5;border-radius:4px;background:white}
+figure{margin:0;background:#172524;border-radius:5px;padding:12px;text-align:center}canvas{display:block;max-width:100%;max-height:62vh;width:auto;height:auto;margin:auto}figcaption{font-size:14px;color:#e4eeea;margin-top:9px}p{max-width:82ch}.key{display:inline-block;width:15px;height:10px;border:2px solid #00ffbf;margin-right:4px}.source{font-size:14px}a{color:#215e4e}</style>
+<main><h1>Can image tiling help find small litter?</h1><p>Inspect the same photograph under each inference setting. The two examples show the largest gain in small-object hits from tiling and the largest increase in unmatched predictions among the remaining photos.</p>
+<div class="controls"><label>Test photograph <select id="photo"></select></label><label>View <select id="mode"><option value="Labels">Ground truth</option><option value="full640">A · Whole 640</option><option value="full1280">B · Whole 1280</option><option value="tiled640">C · Four tiles</option></select></label></div>
+<figure><canvas id="view"></canvas><figcaption id="caption" aria-live="polite"></figcaption></figure>
+<p class="source">Single-class YOLO11n · Shared confidence CONFIDENCE · <a href="https://github.com/pedropro/TACO">TACO dataset</a> · <a href="experiment/report/summary.csv">Full test results (CSV)</a></p></main>
+<script>
+const samples=/*DATA*/null;
+const photo=document.querySelector("#photo"),mode=document.querySelector("#mode"),canvas=document.querySelector("#view");
+samples.forEach((s,i)=>photo.add(new Option("Image "+s.id,i)));
+let revision=0;
+async function draw(){
+  const version=++revision,s=samples[Number(photo.value)],image=new Image();
+  image.src="data:image/jpeg;base64,"+s.image;await image.decode();if(version!==revision)return;
+  canvas.width=image.width;canvas.height=image.height;const ctx=canvas.getContext("2d");ctx.drawImage(image,0,0);
+  const boxes=s.boxes[mode.value],sx=image.width/s.width,sy=image.height/s.height;
+  ctx.strokeStyle="#00ffbf";ctx.lineWidth=2;
+  for(const [x,y,w,h] of boxes)ctx.strokeRect(x*sx,y*sy,w*sx,h*sy);
+  document.querySelector("#caption").textContent="Image "+s.id+" · "+boxes.length+(mode.value==="Labels"?" labeled objects":" predictions at confidence CONFIDENCE");
+}
+photo.onchange=mode.onchange=draw;draw();
+</script></html>

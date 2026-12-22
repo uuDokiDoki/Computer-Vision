@@ -1,0 +1,9 @@
+# Versions recorded during the final CPU run (Python 3.10.11, Windows).
+torch==2.14.1
+torchvision==0.29.2
+ultralytics==8.3.221
+pycocotools==2.0.11
+matplotlib==3.10.0
+Pillow==12.3.0
+numpy==1.26.4
+opencv-python==4.11.0.86

@@ -1,0 +1,6 @@
+{
+  "measured_checkpoint_sha256": "f1ba7204c2a4c13c032edfb3553a4e49153f358065eade0a4750ef3b6d99583d",
+  "public_checkpoint_sha256": "751d10515a4c3be192b0ec76bf66811c4fb0de2c25aa88789843d6b1a7dc8a09",
+  "verified_equal_state_tensors": 499,
+  "note": "The public copy removes local training paths. All detector state tensors are identical."
+}

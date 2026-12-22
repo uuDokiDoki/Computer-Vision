@@ -238,10 +238,11 @@ def prepare(raw: Path, out: Path, seed: int = 42) -> dict:
     if len(image_ids) != len(records) or not all(type(i) is int and i >= 0 for i in image_ids):
         raise ValueError("Image IDs must be unique nonnegative integers.")
     annotations = defaultdict(list)
+
     for row_id, ann in enumerate(source["annotations"], start=1):
         if ann["image_id"] not in image_ids:
             raise ValueError(f"Unknown image at annotation {ann['id']}.")
-        # TACO repeats some source IDs. Assign unique positive COCO row IDs without dropping boxes.
+        # TACO repeats some source IDs. Keep every box and give each row its own ID.
         ann = dict(ann, id=row_id)
         annotations[ann["image_id"]].append(ann)
     signature = {"source_sha256": sha256_file(metadata), "seed": seed}
@@ -345,5 +346,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
 

@@ -209,6 +209,7 @@ def paired_bootstrap(rows, repetitions=2000, seed=42):
                  if total else None)
         samples = []
         for _ in range(repetitions):
+            # Keep all boxes and all three views of a resampled photo together.
             sample = rng.choices(ids, k=len(ids))
             denominator = sum(base[i]['small_gt'] for i in sample)
             if denominator:
@@ -307,3 +308,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

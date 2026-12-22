@@ -21,7 +21,7 @@ def build(experiment, data, output):
         for key, records in pred["modes"].items():
             record = next(r for r in records if r["image_id"] == image_id)
             modes[key] = [d["bbox"] for d in record["detections"] if d["score"] >= report["shared_confidence"]]
-        samples.append({"id":image_id, "image":base64.b64encode(stream.getvalue()).decode("ascii"),
+        samples.append({"id":image_id, "source":info.get("flickr_url"), "image":base64.b64encode(stream.getvalue()).decode("ascii"),
                         "width":info["width"], "height":info["height"], "boxes":modes})
     template = (Path(__file__).with_name("viewer_template.html")).read_text(encoding="utf-8-sig")
     output.write_text(template.replace("/*DATA*/null",json.dumps(samples)).replace("CONFIDENCE",f"{report['shared_confidence']:.2f}"),encoding="utf-8")

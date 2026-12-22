@@ -1,0 +1,14 @@
+{
+  "small_boxes": 518,
+  "fully_contained_in_one_or_more_tiles": 516,
+  "median_short_side_px": {
+    "A": 11.764705882352942,
+    "B": 23.529411764705884,
+    "C": 21.168687982359426
+  },
+  "short_side_below_8_px": {
+    "A": 169,
+    "B": 48,
+    "C": 61
+  }
+}
